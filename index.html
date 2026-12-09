@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover, explore and register for exciting campus events.">
+  <title>CampusConnect | College Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">C</span> Campus<span>Connect</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#events" class="nav-link">Explore Events</a>
+      <a href="#my-registrations" class="nav-link">My Registrations</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <a class="header-cta" href="#events">Find an event <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS. YOUR COMMUNITY.</div>
+        <h1>Make campus<br><span>memorable.</span></h1>
+        <p class="hero-text">Find your people, discover your interests, and be part of something exciting. Your next college experience starts here.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#events">Explore events <span>→</span></a>
+          <a class="text-link" href="#about">How it works <span>↗</span></a>
+        </div>
+        <div class="hero-note"><div class="avatar-stack"><i>S</i><i>D</i><i>+</i></div><span>Good things happen when<br>students come together.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract illustration representing a college event">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card card-top"><span>✦</span> CREATE<br>MEMORIES</div>
+        <div class="art-circle"><div class="art-inner">LET'S<br><b>MEET</b><br><span>ON CAMPUS</span></div></div>
+        <div class="art-card card-bottom"><span>↗</span> FIND YOUR<br>THING</div>
+        <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
+      </div>
+    </section>
+    <section class="stats-strip">
+      <div><strong>01</strong><span>Discover events</span></div><div><strong>02</strong><span>Save your spot</span></div><div><strong>03</strong><span>Show up & shine</span></div>
+      <p>One place for every campus moment.</p>
+    </section>
+    <section class="events-section section-wrap" id="events">
+      <div class="section-heading">
+        <div><div class="eyebrow">WHAT'S HAPPENING</div><h2>Find your <span>next thing.</span></h2></div>
+        <a href="#events" class="text-link" id="clearFilters">View all events ↗</a>
+      </div>
+      <div class="filter-row">
+        <div class="filter-pills" id="filters">
+          <button class="filter active" data-category="All">All events</button><button class="filter" data-category="Technical">Technical</button><button class="filter" data-category="Cultural">Cultural</button><button class="filter" data-category="Sports">Sports</button><button class="filter" data-category="Workshop">Workshops</button>
+        </div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search events..."></label>
+      </div>
+      <div class="event-grid" id="eventGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No events match your search. Try another keyword or category.</p>
+    </section>
+    <section class="registrations-section" id="my-registrations">
+      <div class="section-wrap registrations-inner">
+        <div><div class="eyebrow">YOUR CAMPUS PLANS</div><h2>Your next chapter<br>is <span>on the calendar.</span></h2><p>Events you register for will appear here, so you can keep track of what’s coming up.</p></div>
+        <div class="registration-panel"><div class="panel-top"><span>MY REGISTRATIONS</span><span class="panel-count" id="registrationCount">0</span></div><div id="registrationList" class="registration-list"><div class="no-registrations">✳<br><b>No registrations yet</b><span>Explore events and save your spot.</span></div></div></div>
+      </div>
+    </section>
+    <section class="about-section section-wrap" id="about">
+      <div class="about-symbol">✳</div><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Less searching.<br><span>More experiencing.</span></h2></div>
+      <p>CampusConnect brings college events together in one easy-to-use place. Browse what’s on, check the details, and register in just a few clicks.</p>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">C</span> Campus<span>Connect</span></a><p>Made for campus life. © <span id="year"></span> CampusConnect</p><a href="#home">Back to top ↑</a></footer>
+  <dialog id="registrationDialog">
+    <form id="registrationForm">
+      <button type="button" class="dialog-close" id="closeDialog" aria-label="Close">×</button>
+      <div class="eyebrow">SAVE YOUR SPOT</div><h2>You're on the list<span>.</span></h2><p class="dialog-event" id="dialogEventName"></p>
+      <input type="hidden" id="selectedEventId">
+      <label>Full name<input id="studentName" type="text" placeholder="Enter your name" required maxlength="70"></label>
+      <label>Email address<input id="studentEmail" type="email" placeholder="you@example.com" required maxlength="100"></label>
+      <label>Course / Department<input id="studentCourse" type="text" placeholder="e.g. Computer Science" required maxlength="70"></label>
+      <button class="btn btn-primary submit-btn" type="submit">Confirm registration →</button><p class="form-message" id="formMessage" role="status"></p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
